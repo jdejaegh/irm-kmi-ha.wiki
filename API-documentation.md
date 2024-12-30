@@ -68,6 +68,9 @@ hashlib.md5("r9EnW374jkJ9acc;getForecasts;31/12/2024".encode()).hexdigest()
 
 This section briefly describes what each method returns and how the parameters are used.  
 
+As you will notice, some values that are integers or floats are sometimes returned as strings. 
+Keep that in mind when using the values.
+
 ## `getForecasts`
 
 Required parameters: `s`, `k`, and either `lat` and `long` or `ins`  
@@ -181,3 +184,63 @@ The combination of `ww` and `dayNight` (`d` if sun is above the horizon, `n` if 
 ### `for` key
 
 This keys provides information about daily and hourly forecasts as well as warning for the current location.
+
+#### `for.daily`: list of daily weather forecast (including today)
+
+Example of list item
+
+```json
+{
+  "dayName": {"fr": "Lundi", "nl": "Maandag", "en": "Monday", "de": "Montag"},
+  "period": "1",
+  "day_night": "1",
+  "dayNight": "d",
+  "text": {
+    "nl": "Deze namiddag...",
+    "fr": "Cette après-midi..."
+  },
+  "dawnRiseSeconds": "31500",
+  "dawnSetSeconds": "60360",
+  "tempMin": null,
+  "tempMax": 7,
+  "ww1": 15,
+  "ww2": null,
+  "wwevol": null,
+  "ff1": 4,
+  "ff2": null,
+  "ffevol": null,
+  "dd": 45,
+  "ddText": {"fr": "SO", "nl": "ZW", "en": "SW", "de": "SW"},
+  "wind": {
+    "speed": 20,
+    "peakSpeed": null,
+    "dir": 45,
+    "dirText": { "fr": "SO", "nl": "ZW", "en": "SW", "de": "SW"}
+  },
+  "precipChance": 0,
+  "precipQuantity": "0"
+}
+```
+
+
+Note that no matter the language set by the parameter `l`, all the languages will be present in the output show here.
+
+- `dayName` is self-explanatory.  
+- `period`: ?  
+- `day_night` and `dayNight`: are `1` and `d` respectively when the forecast is for daytime; are `0` and `n` respectively when the forecast is for nighttime.
+- `text`: gives weather forecast in plain language, for Dutch en French only.  
+- `dawnRiseSeconds` and `dawnSetSeconds`: sunrise and sunset time in seconds after midnight that day.
+- `tempMin` and `tempMax`: minimum and maximum temperature.  Minimum is `null` when not relevant anymore (in the today's forecast when it's the afternoon)  
+- `ww1` and `ww2`: weather condition, which, in combination with `day_night`, give the icon to show (see table in [`obs` key section](#obs-key)). Two values may be given if the condition is forecasted to change during the day.
+- `wwevol`: how the condition will evolve between `ww1` and `ww2`.  Non `null` only if `ww2` is non `null`. Values are null or integer, but I did not investigate what they produce in the app.
+
+<img src="https://github.com/jdejaegh/irm-kmi-ha/raw/main/img/monday.png" height="150" alt="Example of two weather conditions">  
+
+In this image, the partly cloudy icon is given by `ww1`, the rainy icon is given by `ww2` and the double arrow is given by `wwevol`.  
+
+- `ff1`, `ff2` and `ffevol`: ?
+- `dd` and `wind.dir`: wind direction but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(dd + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when dd=0), hence the trick.
+- `ddText` and `wind.dirText`: wind direction (no trick here)
+- `wind.speed` and `wind.peakSpeed`: forecasted wind speed and wind gusts speed (if any, might be `null`)
+- `precipChance`: precipitation probably in percents (between 0 and 100)
+- `precipQuantity`: forecasted amount of precipitation in mm/m²
