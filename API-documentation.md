@@ -10,6 +10,11 @@ Please be mindful if you plan to use this API:
  * Avoid spamming: this integration refreshes the data every 7 minutes by default
  * Make your client identifiable: this integration uses the following HTTP header `User-Agent: github.com/jdejaegh/irm-kmi-ha`
 
+# Disclaimer
+
+This is a personal project and isn't in any way affiliated with, sponsored or endorsed by [The Royal Meteorological 
+Institute of Belgium](https://www.meteo.be).
+
 # Overview
 
 API endpoint: `https://app.meteo.be/services/appv4/`
