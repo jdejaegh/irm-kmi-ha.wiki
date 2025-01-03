@@ -283,3 +283,69 @@ Note that no matter the language set by the parameter `l`, all the languages wil
 - `windSpeedKm` and `windPeakSpeedKm`: forecasted wind speed and wind gusts speed (if any, might be `null`), in km/h.
 - `windDirection`: wind direction but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(windDirection + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when windDirection=0), hence the trick.
 - `windDirectionText`: wind direction (no trick here)
+
+
+
+#### `for.warning`: list of warnings
+
+List of upcoming and current warnings for the current location.  
+
+The `for.showWarningTab` is `true` when the list in `for.warning` is not empty.
+
+Example of list item
+
+```json
+{
+  "icon_country": "BE",
+  "warningType": {
+    "id": "2",
+    "name": {
+      "fr": "Conditions glissantes",
+      "nl": "Gladheid",
+      "en": "Ice or snow",
+      "de": "Glätte"
+    }
+  },
+  "warningLevel": "1",
+  "text": {
+    "fr": "Ce soir...",
+    "nl": "Vanavond, vannacht...",
+    "en": "The ground...",
+    "de": "Der Boden..."
+  },
+  "fromTimestamp": "2025-01-03T21:00:00+01:00",
+  "toTimestamp": "2025-01-04T10:00:00+01:00"
+}
+```
+
+Note that no matter the language set by the parameter `l`, all the languages will be present in the output show here.
+
+- `icon_country`: country code for the warning.
+- `warningType.id`: id of the warning, see table below for all the known ids.
+- `warningType.name`: translated names for the warning, see table below for all names.
+- `warningLevel`: level of the warning from 1 (weak) to 3 (strong).
+- `text`: translated descriptions for the warning text.
+- `fromTimestamp` and `toTimestamp`: timespan of the warning.  Note that warnings may appear before the `fromTimestamp`.  They are generally not shown after the `toTimestamp`.
+
+<details>
+  <summary>Table with known warning ids and names</summary>
+
+This table may not be exhaustive: it was build by observing the data returned by the API over time. 
+You can open an issue if you find a new id and name.
+
+| Warning id | Warning name (en, fr, nl, de)                                                            |
+|------------|------------------------------------------------------------------------------------------|
+| 0          | Wind, Vent, Wind, Wind                                                                   |
+| 1          | Rain, Pluie, Regen, Regen                                                                |
+| 2          | Ice or snow, Chute de neige ou verglas, Sneeuw of ijzel, Glätte                          |
+| 3          | Thunder, Orage, Onweer, Gewitter                                                         |
+| 7          | Fog, Brouillard, Mist, Nebel                                                             |
+| 9          | Cold, Froid, Koude, Kalt                                                                 |
+| 12         | Thunder Wind Rain, Orage, rafales et averses, Onweer Wind Regen, Gewitter Windböen Regen |
+| 13         | Thunderstorm & strong gusts, Orage et rafales, Onweer en wind, Gewitter und Windböen     |
+| 14         | Thunderstorm & large rainfall, Orage et averses, Onweer en regen, Gewitter und Regen     |
+| 15         | Storm surge, Marée forte, Stormtij, Sturmflut                                            |
+| 17         | Coldspell, Vague de froid, Koude, Koude                                                  |
+
+</details>
+
