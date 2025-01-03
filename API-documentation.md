@@ -6,7 +6,7 @@ The API is not publicly documented and has been reversed engineered using the An
 Data available for the following countries: Belgium, The Netherlands and Luxembourg.
 
 Please be mindful if you plan to use this API:
- * This is not a publicly documented API: behaviour could change without notice
+ * This is not a publicly documented API: behavior could change without notice
  * Avoid spamming: this integration refreshes the data every 7 minutes by default
  * Make your client identifiable: this integration uses the following HTTP header `User-Agent: github.com/jdejaegh/irm-kmi-ha`
 
@@ -46,7 +46,7 @@ There are other parameters, but they seem useless (they can be omitted without m
 | `l`            | string | language for the response                                                  | `fr`                               |
 | `lat`          | float  | latitude (avoid putting lots of decimals)                                  | `51.2213`                          |
 | `long`         | float  | longitude (avoid putting lots of decimals)                                 | `4.4051`                           |
-| `th`           | string | theme modifier (`d` for day theme, `n` for night theme                     | `n`                                |
+| `th`           | string | theme modifier (`d` for day theme, `n` for night theme)                    | `n`                                |
 | `rs`           | int    | other theme modifier                                                       | `1`                                |
 | `ins`          | int    | city number (different from postal code)                                   | `92094`                            | 
 | `i`            | string | date and time                                                              | `202412301830`                     |
@@ -114,7 +114,7 @@ Example
 }
 ```
 
-The combination of `ww` and `dayNight` (`d` if sun is above the horizon, `n` if below) determines which icon is show for the weather condition. 
+The combination of `ww` and `dayNight` (`d` if the sun is above the horizon, `n` if below) determines which icon is shown for the weather condition. 
 
 <details>
   <summary>Table with icons matching</summary>
@@ -183,11 +183,11 @@ The combination of `ww` and `dayNight` (`d` if sun is above the horizon, `n` if 
 
 ### `for` key
 
-This keys provides information about daily and hourly forecasts as well as warning for the current location.
+This key provides information about daily and hourly forecasts, as well as warnings for the current location.
 
 #### `for.daily`: list of daily weather forecast (including today)
 
-The list in `for.daily` is sorted by time: today is the first element of list.  The list may also contain one element for the next (or current) night prevision. 
+The list in `for.daily` is sorted by time: today is the first element of the list.  The list may also contain one element for the next (or current) night prevision. 
 It generally contains 7 days of forecast.
 
 Example of list item
@@ -242,15 +242,15 @@ Note that no matter the language set by the parameter `l`, all the languages wil
 In this image, the partly cloudy icon is given by `ww1`, the rainy icon is given by `ww2` and the double arrow is given by `wwevol`.  
 
 - `ff1`, `ff2` and `ffevol`: ?
-- `dd` and `wind.dir`: wind direction but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(dd + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when dd=0), hence the trick.
+- `dd` and `wind.dir`: wind direction, but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(dd + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when dd=0), hence the trick.
 - `ddText` and `wind.dirText`: wind direction (no trick here)
 - `wind.speed` and `wind.peakSpeed`: forecasted wind speed and wind gusts speed (if any, might be `null`), in km/h.
-- `precipChance`: precipitation probably in percents (between 0 and 100)
+- `precipChance`: precipitation probability in percents (between 0 and 100)
 - `precipQuantity`: forecasted amount of precipitation in mm/m²
 
 #### `for.hourly`: list of hourly weather forecast (including current hour)
 
-The list in `for.hourly` is sorted by time: current hour is the first element of list.  
+The list in `for.hourly` is sorted by time: current hour is the first element of the list.  
 It generally contains 48 hours of forecast.
 
 Example of list item
@@ -277,11 +277,11 @@ Note that no matter the language set by the parameter `l`, all the languages wil
 - `dayNight`: `d` when the forecast is for daytime; `n` when the forecast is for nighttime.
 - `temp`: forecasted temperature in Celsius.
 - `ww`: weather condition, which, in combination with `dayNight`, give the icon to show (see table in [`obs` key section](#obs-key)).
-- `precipChance`: precipitation probably in percents (between 0 and 100)
+- `precipChance`: precipitation probability in percents (between 0 and 100)
 - `precipQuantity`: forecasted amount of precipitation in mm/m²
 - `pressure`: atmospheric pressure in hPa.
 - `windSpeedKm` and `windPeakSpeedKm`: forecasted wind speed and wind gusts speed (if any, might be `null`), in km/h.
-- `windDirection`: wind direction but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(windDirection + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when windDirection=0), hence the trick.
+- `windDirection`: wind direction, but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(windDirection + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when windDirection=0), hence the trick.
 - `windDirectionText`: wind direction (no trick here)
 
 
@@ -353,7 +353,7 @@ You can open an issue if you find a new id and name.
 #### `for.graph`: 14-days forecast graphs
 
 This key contains three graphs for the 14-days forecast: maximum temperature, minimum temperature and rainfall. 
-The graph ar always nested under the `svg` key which contains a list of objects. 
+The graphs are always nested under the `svg` key, which contains a list of objects. 
 Each graph is translated in the four languages.
 
 Here is an example
