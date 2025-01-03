@@ -349,3 +349,52 @@ You can open an issue if you find a new id and name.
 
 </details>
 
+
+#### `for.graph`: 14-days forecast graphs
+
+This key contains three graphs for the 14-days forecast: maximum temperature, minimum temperature and rainfall. 
+The graph ar always nested under the `svg` key which contains a list of objects. 
+Each graph is translated in the four languages.
+
+Here is an example
+
+```json
+{
+  "svg": [
+    {
+      "url": {
+        "nl": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tx&l=nl&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "fr": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tx&l=fr&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "en": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tx&l=en&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "de": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tx&l=de&k=c10e09ed15d26f241cfc056ccac49b5e"
+      },
+      "ratio": 1.3638709677419354
+    },
+    {
+      "url": {
+        "nl": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tn&l=nl&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "fr": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tn&l=fr&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "en": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tn&l=en&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "de": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=tn&l=de&k=c10e09ed15d26f241cfc056ccac49b5e"
+      },
+      "ratio": 1.3638709677419354
+    },
+    {
+      "url": {
+        "nl": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=rr&l=nl&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "fr": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=rr&l=fr&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "en": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=rr&l=en&k=c10e09ed15d26f241cfc056ccac49b5e",
+        "de": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=rr&l=de&k=c10e09ed15d26f241cfc056ccac49b5e"
+      },
+      "ratio": 1.3638709677419354
+    }
+  ]
+}
+```
+
+The `e` query parameter determines the kind of graph:
+- `tx` for maximum temperature
+- `tn` for minimum temperature
+- `rr` for rainfall
+
+I don't know what `ratio` is used for, maybe display settings.
