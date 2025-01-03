@@ -187,6 +187,9 @@ This keys provides information about daily and hourly forecasts as well as warni
 
 #### `for.daily`: list of daily weather forecast (including today)
 
+The list in `for.daily` is sorted by time: today is the first element of list.  The list may also contain one element for the next (or current) night prevision. 
+It generally contains 7 days of forecast.
+
 Example of list item
 
 ```json
@@ -241,6 +244,42 @@ In this image, the partly cloudy icon is given by `ww1`, the rainy icon is given
 - `ff1`, `ff2` and `ffevol`: ?
 - `dd` and `wind.dir`: wind direction but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(dd + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when dd=0), hence the trick.
 - `ddText` and `wind.dirText`: wind direction (no trick here)
-- `wind.speed` and `wind.peakSpeed`: forecasted wind speed and wind gusts speed (if any, might be `null`)
+- `wind.speed` and `wind.peakSpeed`: forecasted wind speed and wind gusts speed (if any, might be `null`), in km/h.
 - `precipChance`: precipitation probably in percents (between 0 and 100)
 - `precipQuantity`: forecasted amount of precipitation in mm/m²
+
+#### `for.hourly`: list of hourly weather forecast (including current hour)
+
+The list in `for.hourly` is sorted by time: current hour is the first element of list.  
+It generally contains 48 hours of forecast.
+
+Example of list item
+
+```json
+{
+  "hour": "14",
+  "dayNight": "d",
+  "temp": 7,
+  "ww": "15",
+  "precipChance": "0",
+  "precipQuantity": 0,
+  "pressure": 1028,
+  "windSpeedKm": 25,
+  "windPeakSpeedKm": null,
+  "windDirection": 23,
+  "windDirectionText": {"nl": "ZZW", "fr": "SSO", "en": "SSW", "de": "SSW"}
+}
+```
+
+Note that no matter the language set by the parameter `l`, all the languages will be present in the output show here.
+
+- `hour`: hour of the day for which the forecast is. This is represented as a zero-padded string (`"01"` is 1 AM) and there is no indication of the day. The list starts with the current hour, and it is up to the client to keep track of the day.
+- `dayNight`: `d` when the forecast is for daytime; `n` when the forecast is for nighttime.
+- `temp`: forecasted temperature in Celsius.
+- `ww`: weather condition, which, in combination with `dayNight`, give the icon to show (see table in [`obs` key section](#obs-key)).
+- `precipChance`: precipitation probably in percents (between 0 and 100)
+- `precipQuantity`: forecasted amount of precipitation in mm/m²
+- `pressure`: atmospheric pressure in hPa.
+- `windSpeedKm` and `windPeakSpeedKm`: forecasted wind speed and wind gusts speed (if any, might be `null`), in km/h.
+- `windDirection`: wind direction but **WATCH OUT**!  To get the real direction (where the wind is coming from), you have to do: `(windDirection + 180) mod 360`.  They use that value to rotate an arrow that defaults to north (when windDirection=0), hence the trick.
+- `windDirectionText`: wind direction (no trick here)
