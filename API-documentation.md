@@ -28,7 +28,7 @@ Example: `GET https://app.meteo.be/services/appv4/?l=fr&s=searchCities&n=Bru`
 | method name                     | description                                                                |
 |---------------------------------|----------------------------------------------------------------------------|
 | [`getForecasts`](#getForecasts) | Main operation to get current weather as well as hourly and daily forecast |
-| `searchCities`                  | Search a city to get its city code (used to get forecasts)                 |
+| [`searchCities`](#searchCities) | Search a city to get its city code (used to get forecasts)                 |
 | `getWarnings`                   | Get a global list of all warnings, for the three countries                 |
 | `getIncaImage`                  | Get precipitation radar image (observation and forecast)                   |
 | `getLocalizationLayer`          | Get image with a dot at the given coordinates (for radar animation)        |
@@ -546,3 +546,31 @@ To reproduce the image at the beginning of the section:
 2. Make the elements of `sequence` appear for `speed` seconds to create the animation effect.
 3. For the bottom part, use the `time`, `value`, `position`, `positionLower`, and `positionHigher` to create the animated graph.
 
+
+## `searchCities`
+
+Required parameters: `s` and `n` (the search query)  
+Optional parameters: `l` (seems to default to English)
+
+Example: `GET https://app.meteo.be/services/appv4/?s=searchCities&n=Brux`
+
+The result is a list of location along with their `id`. 
+The `id` can be used where the parameter ins is accepted (in [`getForecasts`](#getforecasts), for example, instead of using the coordinates).
+
+Output for the example:
+
+```json
+[
+  {
+    "id": "21004",
+    "name": "Brussels (BE)"
+  },
+  {
+    "id": "31005",
+    "name": "Brugge (BE)"
+  }
+]
+```
+
+The value of `name` depends on the parameter `l` (defaults to English). 
+Results can be located in one of the three countries: Belgium, The Netherlands and Luxembourg.
