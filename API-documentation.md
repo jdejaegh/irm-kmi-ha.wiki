@@ -476,3 +476,73 @@ I did not investigate how to retrieve the observation. This data seems to be ava
   }
 }
 ```
+
+### `animation` key
+
+This key contains data needed to construct the rain radar animation. The picture below shows an example of such animation:
+
+<img src="https://github.com/jdejaegh/irm-kmi-ha/raw/main/img/camera_light.png"/>
+
+An animated example is available here: https://github.com/jdejaegh/irm-kmi-ha/blob/main/img/radar_example.svg
+
+The key contains an object like the following: 
+
+```json
+{
+  "localisationLayer": "https:\/\/app.meteo.be\/services\/appv4\/?s=getLocalizationLayer&lat=51.2213&long=4.4051&f=2&k=878df4e4552a3d09be730f77ed8e3114",
+  "localisationLayerRatioX": 0.5886,
+  "localisationLayerRatioY": 0.2706,
+  "speed": 0.3,
+  "type": "10min",
+  "unit": {
+    "fr": "mm\/10min",
+    "nl": "mm\/10min",
+    "en": "mm\/10min",
+    "de": "mm\/10min"
+  },
+  "country": "BE",
+  "threshold": [],
+  "sequenceHint": {
+    "nl": "Regen",
+    "fr": "Pluie",
+    "en": "Rain",
+    "de": "Regen"
+  },
+  "sequence": []
+}
+```
+
+- `localisationLayer`: contains the URL of a PNG file with a dot at the location where the forecast was requested. This is supposed to be overlaid on a PNG representing the map of Belgium (see the [resources folder](https://github.com/jdejaegh/irm-kmi-ha/tree/main/custom_components/irm_kmi/resources) in the repository for the images).
+- `localisationLayerRatioX` and `localisationLayerRatioX`: no idea what those do.  Probably for display ratio.
+- `speed`: number of seconds to leave each frame on display.  The frames are in the list called `sequence` (more on this later).
+- `type`: type of graph.  Generally gives out the interval between the frames.
+- `unit`: translated version of the unit for the `value` key of each frame in the list called `sequence`.
+- `country`: self-explanatory.
+- `treshold`: never seen a value here, other than an empty list.  No idea what this represents.
+- `sequenceHint`: short text describing the weather condition shown on the radar. 
+- `sequence`: list of objects.  Each object represent a frame of the animation and contains the rain layer of the animation. It also contains the amount of rain expected (in the unit given in `unit` key)
+
+Here is an example of an object in the sequence list:
+
+```json
+{
+  "time": "2025-01-08T18:40:00+01:00",
+  "uri": "https:\/\/app.meteo.be\/services\/appv4\/?s=getIncaImage&i=202501081750&f=2&k=9250a005050e123e98ebcee80590808a&d=202501081710",
+  "value": 0.15,
+  "position": 0.09,
+  "positionLower": 0.084,
+  "positionHigher": 0.102
+}
+```
+
+- `time`: timestamp of the frame.  Might be in the past (observation) or in the future (forecast)
+- `uri`: link to an PNG file representing the rain.
+- `value`: amount of rain, expressed in the unit described above.
+- `position`: vertical position of line in forecast graph (at the bottom of the example image)
+- `positionLower` and `positionHigher`: used to draw the confidence margin around the line in the graph.  Respectively, the lower and higher bound of the margin.
+
+To reproduce the image at the beginning of the section:  
+1. Overlay the map, the rain layer (in `sequence`) and localization layer (in `localisationLayer`) to get the map.
+2. Make the elements of `sequence` appear for `speed` seconds to create the animation effect.
+3. For the bottom part, use the `time`, `value`, `position`, `positionLower`, and `positionHigher` to create the animated graph.
+
