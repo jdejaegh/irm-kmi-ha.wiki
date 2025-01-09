@@ -398,3 +398,81 @@ The `e` query parameter determines the kind of graph:
 - `rr` for rainfall
 
 I don't know what `ratio` is used for, maybe display settings.
+
+### `module` key
+
+This key provides information about the following elements: UV index, pollen levels, user observation and sunset/sunrise. 
+
+The `module` key holds a list of JSON objects. Each object contains two keys: `type` and `data`.
+
+#### `type: svg`
+
+Objects with key `type` set to `svg` contain URLs to SVG for different information: pollen levels and sunset/sunrise.
+
+Here is an example:
+
+```json
+{
+  "type": "svg",
+  "data": {
+    "url": {
+      "nl": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=pollen&l=nl&k=cceae7a769ddd926624778bb15d069f5",
+      "fr": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=pollen&l=fr&k=cceae7a769ddd926624778bb15d069f5",
+      "en": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=pollen&l=en&k=cceae7a769ddd926624778bb15d069f5",
+      "de": "https:\/\/app.meteo.be\/services\/appv4\/?s=getSvg&ins=11002&e=pollen&l=de&k=cceae7a769ddd926624778bb15d069f5"
+    },
+    "ratio": 2.193
+  }
+}
+```
+
+When the URL contains `e=pollen`, the SVG contains information about the active pollens. 
+`e=efem` is used when the information is about sunset/sunrise.
+
+Note that the SVG structure is subject to change: the pollen SVG changed three times in 2024.
+
+#### `type: uv`
+
+Objects with the key `type` set to `uv` contain the current UV index. The data is quite self-explanatory.
+
+```json
+{
+  "type": "uv",
+  "data": {
+    "levelValue": 0.6,
+    "level": {
+      "nl": "Laag",
+      "fr": "Faible",
+      "en": "Low",
+      "de": "Niedrig"
+    },
+    "title": {
+      "nl": "Uv-index",
+      "fr": "Indice UV",
+      "en": "UV Index",
+      "de": "UV Index"
+    }
+  }
+}
+```
+
+#### `type: observation`
+
+Objects with the key `type` set to `observation` contain the current number of daily crowdsourced weather observations. The data is self-explanatory.  
+
+I did not investigate how to retrieve the observation. This data seems to be available as open-data: https://opendata.meteo.be/geonetwork/srv/eng/catalog.search#/metadata/RMI_DATASET_APPOBS
+
+```json
+{
+  "type": "observation",
+  "data": {
+    "count": 569,
+    "title": {
+      "nl": "Waarnemingen vandaag",
+      "fr": "Observations d'aujourd'hui",
+      "en": "Today's Observations",
+      "de": "Beobachtungen heute"
+    }
+  }
+}
+```
