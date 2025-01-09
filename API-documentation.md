@@ -25,15 +25,15 @@ Example: `GET https://app.meteo.be/services/appv4/?l=fr&s=searchCities&n=Bru`
 
 ## Available operations
 
-| method name              | description                                                                |
-|--------------------------|----------------------------------------------------------------------------|
-| `getForecasts`           | Main operation to get current weather as well as hourly and daily forecast |
-| `searchCities`           | Search a city to get its city code (used to get forecasts)                 |
-| `getWarnings`            | Get a global list of all warnings, for the three countries                 |
-| `getIncaImage`           | Get precipitation radar image (observation and forecast)                   |
-| `getLocalizationLayer`   | Get image with a dot at the given coordinates (for radar animation)        |
-| `getSvg`                 | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
-| `getCommunesPerProvince` | Lists all municipalities in the specified province (why not?)              |
+| method name                     | description                                                                |
+|---------------------------------|----------------------------------------------------------------------------|
+| [`getForecasts`](#getForecasts) | Main operation to get current weather as well as hourly and daily forecast |
+| `searchCities`                  | Search a city to get its city code (used to get forecasts)                 |
+| `getWarnings`                   | Get a global list of all warnings, for the three countries                 |
+| `getIncaImage`                  | Get precipitation radar image (observation and forecast)                   |
+| `getLocalizationLayer`          | Get image with a dot at the given coordinates (for radar animation)        |
+| `getSvg`                        | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
+| `getCommunesPerProvince`        | Lists all municipalities in the specified province (why not?)              |
 
 ## Common parameters
 
