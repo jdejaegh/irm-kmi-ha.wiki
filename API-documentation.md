@@ -25,16 +25,16 @@ Example: `GET https://app.meteo.be/services/appv4/?l=fr&s=searchCities&n=Bru`
 
 ## Available operations
 
-| method name                                     | description                                                                |
-|-------------------------------------------------|----------------------------------------------------------------------------|
-| [`getForecasts`](#getForecasts)                 | Main operation to get current weather as well as hourly and daily forecast |
-| [`searchCities`](#searchCities)                 | Search a city to get its city code (used to get forecasts)                 |
-| [`getWarnings`](#getWarnings)                   | Get a global list of all warnings, for the three countries                 |
-| [`getWarningLegend`](#getWarningLegend)         | Get the legend for the different levels of a given warning                 |
-| [`getIncaImage`](#getIncaImage)                 | Get precipitation radar image (observation and forecast)                   |
-| [`getLocalizationLayer`](#getLocalizationLayer) | Get image with a dot at the given coordinates (for radar animation)        |
-| `getSvg`                                        | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
-| `getCommunesPerProvince`                        | Lists all municipalities in the specified province (why not?)              |
+| method name                                         | description                                                                |
+|-----------------------------------------------------|----------------------------------------------------------------------------|
+| [`getForecasts`](#getForecasts)                     | Main operation to get current weather as well as hourly and daily forecast |
+| [`searchCities`](#searchCities)                     | Search a city to get its city code (used to get forecasts)                 |
+| [`getWarnings`](#getWarnings)                       | Get a global list of all warnings, for the three countries                 |
+| [`getWarningLegend`](#getWarningLegend)             | Get the legend for the different levels of a given warning                 |
+| [`getIncaImage`](#getIncaImage)                     | Get precipitation radar image (observation and forecast)                   |
+| [`getLocalizationLayer`](#getLocalizationLayer)     | Get image with a dot at the given coordinates (for radar animation)        |
+| [`getSvg`](#getSvg)                                 | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
+| [`getCommunesPerProvince`](#getCommunesPerProvince) | Lists all municipalities in the specified province                         |
 
 ## Common parameters
 
@@ -712,7 +712,7 @@ You can open an issue if you find a new id and name.
 
 ## `getWarningLegend`
 
-Required parameters: `s`, `k`, and `wa` the identifier of the warning (see [warning table](#warning-table))
+Required parameters: `s`, `k`, and `wa` the identifier of the warning (see [warning table](#warning-table))  
 Optional parameters: `l` (seems to default to English)
 
 Example: `GET https://app.meteo.be//services//appv4//?s=getWarningLegend&k=39fd3df3c7e9ba2bd6dabddf23c7a352&wa=2`
@@ -750,7 +750,7 @@ General icy conditions....<br/>
 
 ## `getIncaImage`
 
-Required parameters: `s`, `k`, and `i` the date and time (e.g. 202501101130 for January 10th, 2025 at 11.30 AM)
+Required parameters: `s`, `k`, and `i` the date and time (e.g. 202501101130 for January 10th, 2025 at 11.30 AM)  
 Optional parameters: `rs` (seems to default to 1) changes the color style of the image and can be 1, 2 or 3.
 
 Example: `GET https://app.meteo.be/services/appv4/?s=getIncaImage&i=202501101130&k=6a86d2c8bc0ae0ed82763ff7ceffaee3`
@@ -775,3 +775,78 @@ This method returns an PNG image with a dot at the location given by the coordin
 It is made to be overlaid on top of a map of Belgium (see the [resources folder](https://github.com/jdejaegh/irm-kmi-ha/tree/main/custom_components/irm_kmi/resources)) along with the could returned by [`getIncaImage`](#getIncaImage).
 
 
+## `getSvg`
+
+Required parameters: `s`, `k`, `e` (type of SVG to get) and `ins` (only for some values of `e`)  
+Optional parameters: `l` (seems to default to English)
+
+Example: `GET https://app.meteo.be/services/appv4/?s=getSvg&ins=11002&e=pollen&k=36bc4e79637d329ed6911c37310f3d32`
+
+Note that you generally don't have to construct the URL yourself. 
+It can be obtained when using the [`getForecasts`](#getForecasts)  method, in the [`for.graph` key](#forgraph-14-days-forecast-graphs) or in the [`module` key](#module-key).
+
+This method returns SVG graphics for different elements related to the weather. 
+The table below lists the possible types of SVG and if the `ins` parameter is required.
+
+| value of `e` | description                                       | `ins` required                   |
+|--------------|---------------------------------------------------|----------------------------------|
+| `pollen`     | Returns a graph with the currently active pollens | yes                              |
+| `efem`       | Returns a graph with sunrise and sunset           | no (request fails if you set it) | 
+| `tx`         | 14-days graph with maximum forecasted temperature | yes                              |
+| `tn`         | 14-days graph with minimum forecasted temperature | yes                              |
+| `rr`         | 14-days graph with forecasted rainfall            | yes                              |
+
+
+## `getCommunesPerProvince`
+
+Required parameters: `s`, `k`and `prov` the identifier of the province  
+
+Example: `GET https://app.meteo.be/services/appv4/?k=536bb7c84936e2240eb1cc74dc8840c3&s=getCommunesPerProvince&prov=11`
+
+Returns a JSON list of objects with the ins code for each locality and the translated locality name. 
+
+```json
+[
+  {
+    "ins": 21001,
+    "names": {
+      "nl": "Anderlecht",
+      "fr": "Anderlecht",
+      "de": "Anderlecht",
+      "en": "Anderlecht"
+    }
+  },
+  {
+    "ins": 21002,
+    "names": {
+      "nl": "Oudergem",
+      "fr": "Auderghem",
+      "de": "Oudergem",
+      "en": "Oudergem"
+    }
+  },
+  {
+    "ins": 21003,
+    "names": {
+      "nl": "Sint-Agatha-Berchem",
+      "fr": "Berchem-Sainte-Agathe",
+      "de": "Sint-Agatha-Berchem",
+      "en": "Sint-Agatha-Berchem"
+    }
+  },
+  {...}
+]
+```
+
+The identifier of the provinces are as follows:  
+1. West-Vlaanderen
+2. Oost-Vlaanderen
+3. Antwerpen
+4. Limburg
+5. Hainaut
+6. Vlaams-Brabant
+7. Brabant wallon
+8. Namur
+9. Liège
+10. Luxembourg
+11. Brussels Capital Region
