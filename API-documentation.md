@@ -25,16 +25,16 @@ Example: `GET https://app.meteo.be/services/appv4/?l=fr&s=searchCities&n=Bru`
 
 ## Available operations
 
-| method name                     | description                                                                |
-|---------------------------------|----------------------------------------------------------------------------|
-| [`getForecasts`](#getForecasts) | Main operation to get current weather as well as hourly and daily forecast |
-| [`searchCities`](#searchCities) | Search a city to get its city code (used to get forecasts)                 |
-| [`getWarnings`](#getWarnings)   | Get a global list of all warnings, for the three countries                 |
-| `getWarningLegend`              | Get the legend for the different levels of a given warning                 |
-| `getIncaImage`                  | Get precipitation radar image (observation and forecast)                   |
-| `getLocalizationLayer`          | Get image with a dot at the given coordinates (for radar animation)        |
-| `getSvg`                        | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
-| `getCommunesPerProvince`        | Lists all municipalities in the specified province (why not?)              |
+| method name                                     | description                                                                |
+|-------------------------------------------------|----------------------------------------------------------------------------|
+| [`getForecasts`](#getForecasts)                 | Main operation to get current weather as well as hourly and daily forecast |
+| [`searchCities`](#searchCities)                 | Search a city to get its city code (used to get forecasts)                 |
+| [`getWarnings`](#getWarnings)                   | Get a global list of all warnings, for the three countries                 |
+| [`getWarningLegend`](#getWarningLegend)         | Get the legend for the different levels of a given warning                 |
+| [`getIncaImage`](#getIncaImage)                 | Get precipitation radar image (observation and forecast)                   |
+| [`getLocalizationLayer`](#getLocalizationLayer) | Get image with a dot at the given coordinates (for radar animation)        |
+| `getSvg`                                        | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
+| `getCommunesPerProvince`                        | Lists all municipalities in the specified province (why not?)              |
 
 ## Common parameters
 
@@ -322,33 +322,13 @@ Example of list item
 Note that no matter the language set by the parameter `l`, all the languages will be present in the output show here.
 
 - `icon_country`: country code for the warning.
-- `warningType.id`: id of the warning, see table below for all the known ids.
+- `warningType.id`: id of the warning, see the [warning table](#warning-table) for all the known ids. 
 - `warningType.name`: translated names for the warning, see table below for all names.
 - `warningLevel`: level of the warning from 1 (weak) to 3 (strong).
 - `text`: translated descriptions for the warning text.
 - `fromTimestamp` and `toTimestamp`: timespan of the warning.  Note that warnings may appear before the `fromTimestamp`.  They are generally not shown after the `toTimestamp`.
 
-<details>
-  <summary>Table with known warning ids and names</summary>
 
-This table may not be exhaustive: it was build by observing the data returned by the API over time. 
-You can open an issue if you find a new id and name.
-
-| Warning id | Warning name (en, fr, nl, de)                                                            |
-|------------|------------------------------------------------------------------------------------------|
-| 0          | Wind, Vent, Wind, Wind                                                                   |
-| 1          | Rain, Pluie, Regen, Regen                                                                |
-| 2          | Ice or snow, Chute de neige ou verglas, Sneeuw of ijzel, Glätte                          |
-| 3          | Thunder, Orage, Onweer, Gewitter                                                         |
-| 7          | Fog, Brouillard, Mist, Nebel                                                             |
-| 9          | Cold, Froid, Koude, Kalt                                                                 |
-| 12         | Thunder Wind Rain, Orage, rafales et averses, Onweer Wind Regen, Gewitter Windböen Regen |
-| 13         | Thunderstorm & strong gusts, Orage et rafales, Onweer en wind, Gewitter und Windböen     |
-| 14         | Thunderstorm & large rainfall, Orage et averses, Onweer en regen, Gewitter und Regen     |
-| 15         | Storm surge, Marée forte, Stormtij, Sturmflut                                            |
-| 17         | Coldspell, Vague de froid, Koude, Koude                                                  |
-
-</details>
 
 
 #### `for.graph`: 14-days forecast graphs
@@ -702,8 +682,96 @@ A full response can be found in the [test fixtures](https://github.com/jdejaegh/
 
 Each element in the list of warning is an object with the following keys:
 - `icon_country`: country of the warning (2 letters country code)
-- `warningType`: object with a key `id` with the identifier of the warning (see table in [`for.warning`](#forwarning-list-of-warnings)) and a key `name` with the translated name of the warning.
+- `warningType`: object with a key `id` with the identifier of the warning (see [warning table](#warning-table)) and a key `name` with the translated name of the warning.
 - `text`: multiple translated sentences to describe the warning. Note that the languages available depend on the country.
 - `legendUri`: links to an HTML document describing the different levels for the warning.
 - `region`: list of regions where the warning can apply. The list contains objects, and each object has a key `name` (name of the region) and `district` (subdivisions of the region).  For Belgium the regions are as expected (Brussels, Wallonia and Flanders) and the districts are the provinces in each region (plus a special district called "Coast" in Flanders). For the other countries, a single region is listed and has the name of the country and the districts are the provinces in the country.  
 Each element in the district list is quite self-explanatory: it contains the start and end time of the warning period, the level and the name of the affected location.
+
+### Warning table
+
+Table with known warning ids and names.
+
+This table may not be exhaustive: it was build by observing the data returned by the API over time. 
+You can open an issue if you find a new id and name.
+
+| Warning id | Warning name (en, fr, nl, de)                                                            |
+|------------|------------------------------------------------------------------------------------------|
+| 0          | Wind, Vent, Wind, Wind                                                                   |
+| 1          | Rain, Pluie, Regen, Regen                                                                |
+| 2          | Ice or snow, Chute de neige ou verglas, Sneeuw of ijzel, Glätte                          |
+| 3          | Thunder, Orage, Onweer, Gewitter                                                         |
+| 7          | Fog, Brouillard, Mist, Nebel                                                             |
+| 9          | Cold, Froid, Koude, Kalt                                                                 |
+| 12         | Thunder Wind Rain, Orage, rafales et averses, Onweer Wind Regen, Gewitter Windböen Regen |
+| 13         | Thunderstorm & strong gusts, Orage et rafales, Onweer en wind, Gewitter und Windböen     |
+| 14         | Thunderstorm & large rainfall, Orage et averses, Onweer en regen, Gewitter und Regen     |
+| 15         | Storm surge, Marée forte, Stormtij, Sturmflut                                            |
+| 17         | Coldspell, Vague de froid, Koude, Koude                                                  |
+
+
+## `getWarningLegend`
+
+Required parameters: `s`, `k`, and `wa` the identifier of the warning (see [warning table](#warning-table))
+Optional parameters: `l` (seems to default to English)
+
+Example: `GET https://app.meteo.be//services//appv4//?s=getWarningLegend&k=39fd3df3c7e9ba2bd6dabddf23c7a352&wa=2`
+
+Note that you generally don't have to construct the URL yourself, it can be obtained when using the [`getWarnings`](#getWarnings) method.
+
+This method returns an HTML document with a description of each level for the specified warning. 
+The HTML is quite simple: it can be displayed or parsed automatically. 
+Below is an example of the body tag:
+
+```html
+<body>
+<h1>Ice or snow</h1>
+
+<p>
+<li class='level1'>
+<p>
+The ground may become slippery...<br/>
+</p>
+</li>
+
+<li class='level2'>
+<p>
+A lot of dangerous icy conditions...<br/>
+</p>
+</li>
+
+<li class='level3'>
+<p>
+General icy conditions....<br/>
+</p>
+</li>
+</body>
+```
+
+## `getIncaImage`
+
+Required parameters: `s`, `k`, and `i` the date and time (e.g. 202501101130 for January 10th, 2025 at 11.30 AM)
+Optional parameters: `rs` (seems to default to 1) changes the color style of the image and can be 1, 2 or 3.
+
+Example: `GET https://app.meteo.be/services/appv4/?s=getIncaImage&i=202501101130&k=6a86d2c8bc0ae0ed82763ff7ceffaee3`
+
+Note that you generally don't have to construct the URL yourself, it can be obtained when using the [`getForecasts`](#getForecasts)  method, in the [`animation` key](#animation-key).
+
+This method returns an PNG image with the clouds as detected by the weather radar or forecasted by the Inca model. 
+It is made to be overlaid on top of a map of Belgium (see the [resources folder](https://github.com/jdejaegh/irm-kmi-ha/tree/main/custom_components/irm_kmi/resources)) along with the localization layer returned [`getLocalizationLayer`](#getLocalizationLayer).
+
+This only works for Belgium and Luxembourg.  
+For The Netherlands, the getForecast method will include a URI to the KNMI endpoint, which acts similarly.
+
+
+## `getLocalizationLayer`
+
+Required parameters: `s`, `k`, and either `lat` and `long` or `ins`  
+Optional parameters: `th` if omitted dot is blue, if `th=d` dot is red, if `th=n` dot is white. For theming purpose.
+
+Note that you generally don't have to construct the URL yourself, it can be obtained when using the [`getForecasts`](#getForecasts)  method, in the [`animation` key](#animation-key).
+
+This method returns an PNG image with a dot at the location given by the coordinates or by `ins`. 
+It is made to be overlaid on top of a map of Belgium (see the [resources folder](https://github.com/jdejaegh/irm-kmi-ha/tree/main/custom_components/irm_kmi/resources)) along with the could returned by [`getIncaImage`](#getIncaImage).
+
+
