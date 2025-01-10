@@ -29,7 +29,8 @@ Example: `GET https://app.meteo.be/services/appv4/?l=fr&s=searchCities&n=Bru`
 |---------------------------------|----------------------------------------------------------------------------|
 | [`getForecasts`](#getForecasts) | Main operation to get current weather as well as hourly and daily forecast |
 | [`searchCities`](#searchCities) | Search a city to get its city code (used to get forecasts)                 |
-| `getWarnings`                   | Get a global list of all warnings, for the three countries                 |
+| [`getWarnings`](#getWarnings)   | Get a global list of all warnings, for the three countries                 |
+| `getWarningLegend`              | Get the legend for the different levels of a given warning                 |
 | `getIncaImage`                  | Get precipitation radar image (observation and forecast)                   |
 | `getLocalizationLayer`          | Get image with a dot at the given coordinates (for radar animation)        |
 | `getSvg`                        | Get SVG graph for max temp, min temp and rain for 14-days forecast         |
@@ -574,3 +575,135 @@ Output for the example:
 
 The value of `name` depends on the parameter `l` (defaults to English). 
 Results can be located in one of the three countries: Belgium, The Netherlands and Luxembourg.
+
+## `getWarnings`
+
+Required parameters: `s` and `k`
+
+Example: `GET https://app.meteo.be/services/appv4/?k=6d117b8dfe18e683cdb6481be04671dd&s=getWarnings`
+
+This method returns the warnings for the three countries:  Belgium, The Netherlands and Luxembourg. 
+Warnings are sorted by province in the countries. 
+If you are only interested in getting the warnings for a specific location, use [`getForecasts`](#getForecasts) for that specific location and check the key [`for.warning`](#forwarning-list-of-warnings) in the response.
+
+The response of `getWarnings` is a list of warnings. 
+Each warning is emitted for a specific country, so if a rain warning is emitted for the three countries, the list will contain three elements.
+Below, an overview of the structure. 
+A full response can be found in the [test fixtures](https://github.com/jdejaegh/irm-kmi-ha/blob/main/tests/fixtures/getWarnings-all-countries.json) folder.
+
+```json
+[
+  {
+    "icon_country": "BE",
+    "warningType": {
+      "id": "2",
+      "name": {"nl": "Gladheid", "fr": "Conditions glissantes", "de": "Gl\u00e4tte", "en": "Ice or snow"}
+    },
+    "text": {
+      "nl": "Vanochtend...",
+      "fr": "Ce matin..."
+    },
+    "legendUri": {
+      "nl": "https:\/\/app.meteo.be\/services\/appv4\/?s=getWarningLegend&k=39fd3df3c7e9ba2bd6dabddf23c7a352&wa=2&l=nl",
+      "fr": "https:\/\/app.meteo.be\/services\/appv4\/?s=getWarningLegend&k=39fd3df3c7e9ba2bd6dabddf23c7a352&wa=2&l=fr",
+      "de": "https:\/\/app.meteo.be\/services\/appv4\/?s=getWarningLegend&k=39fd3df3c7e9ba2bd6dabddf23c7a352&wa=2&l=de",
+      "en": "https:\/\/app.meteo.be\/services\/appv4\/?s=getWarningLegend&k=39fd3df3c7e9ba2bd6dabddf23c7a352&wa=2&l=en"
+    },
+    "region": [
+      {
+        "name": {"nl": "Brussel", "fr": "Bruxelles", "en": "Brussels", "de": "Br\u00fcssel"},
+        "district": [
+          {
+            "region": {
+              "code": 6446,
+              "name": {"nl": "Brussel", "fr": "Bruxelles", "en": "Brussels", "de": "Br\u00fcssel" }
+            },
+            "intervals": [
+              {
+                "level": "1",
+                "fromTimestamp": "2025-01-10T05:00:00+00:00",
+                "toTimestamp": "2025-01-10T12:00:00+00:00"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": {
+          "nl": "Vlaanderen", "fr": "Flandre", "en": "Flanders", "de": "Flandern"},
+        "district": [
+          {
+            "region": {
+              "code": 6404,
+              "name": {"nl": "Kust", "fr": "C\u00f4te", "en": "Coast", "de": "K\u00fcste"}
+            },
+            "intervals": [
+              {
+                "level": "1",
+                "fromTimestamp": "2025-01-10T05:00:00+00:00",
+                "toTimestamp": "2025-01-10T12:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "region": {
+              "code": 6407,
+              "name": {"nl": "West-Vlaanderen", "fr": "Flandre-Occidentale", "en": "West Flanders", "de": "Westflandern"}
+            },
+            "intervals": [
+              {
+                "level": "1",
+                "fromTimestamp": "2025-01-10T05:00:00+00:00",
+                "toTimestamp": "2025-01-10T12:00:00+00:00"
+              }
+            ]
+          },
+          {...}
+        ]
+      },
+      {
+        "name": {"nl": "Walloni\u00eb", "fr": "Wallonie", "en": "Wallonia", "de": "Wallonien"},
+        "district": [
+          {
+            "region": {
+              "code": 6478,
+              "name": {"nl": "Luik", "fr": "Li\u00e8ge", "en": "Liege", "de": "L\u00fcttich"}
+            },
+            "intervals": [
+              {
+                "level": "1",
+                "fromTimestamp": "2025-01-10T05:00:00+00:00",
+                "toTimestamp": "2025-01-10T12:00:00+00:00"
+              }
+            ]
+          },
+          {
+            "region": {
+              "code": 6432,
+              "name": {"nl": "Henegouwen", "fr": "Hainaut", "en": "Hainaut", "de": "Hennegau"}
+            },
+            "intervals": [
+              {
+                "level": "1",
+                "fromTimestamp": "2025-01-10T05:00:00+00:00",
+                "toTimestamp": "2025-01-10T12:00:00+00:00"
+              }
+            ]
+          },
+          {...}
+        ]
+      }
+    ]
+  },
+  {...},
+  {...}
+]
+```
+
+Each element in the list of warning is an object with the following keys:
+- `icon_country`: country of the warning (2 letters country code)
+- `warningType`: object with a key `id` with the identifier of the warning (see table in [`for.warning`](#forwarning-list-of-warnings)) and a key `name` with the translated name of the warning.
+- `text`: multiple translated sentences to describe the warning. Note that the languages available depend on the country.
+- `legendUri`: links to an HTML document describing the different levels for the warning.
+- `region`: list of regions where the warning can apply. The list contains objects, and each object has a key `name` (name of the region) and `district` (subdivisions of the region).  For Belgium the regions are as expected (Brussels, Wallonia and Flanders) and the districts are the provinces in each region (plus a special district called "Coast" in Flanders). For the other countries, a single region is listed and has the name of the country and the districts are the provinces in the country.  
+Each element in the district list is quite self-explanatory: it contains the start and end time of the warning period, the level and the name of the affected location.
