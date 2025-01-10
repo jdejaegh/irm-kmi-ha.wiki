@@ -441,7 +441,7 @@ Objects with the key `type` set to `uv` contain the current UV index. The data i
 
 Objects with the key `type` set to `observation` contain the current number of daily crowdsourced weather observations. The data is self-explanatory.  
 
-I did not investigate how to retrieve the observation. This data seems to be available as open-data: https://opendata.meteo.be/geonetwork/srv/eng/catalog.search#/metadata/RMI_DATASET_APPOBS
+I did not investigate how to retrieve the observations. This data seems to be available as open-data: https://opendata.meteo.be/geonetwork/srv/eng/catalog.search#/metadata/RMI_DATASET_APPOBS
 
 ```json
 {
