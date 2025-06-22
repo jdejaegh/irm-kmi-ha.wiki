@@ -703,6 +703,7 @@ You can open an issue if you find a new id and name.
 | 3          | Thunder, Orage, Onweer, Gewitter                                                         |
 | 7          | Fog, Brouillard, Mist, Nebel                                                             |
 | 9          | Cold, Froid, Koude, Kalt                                                                 |
+| 10         | Heat, Chaleur, Hitte, Hitze                                                              |
 | 12         | Thunder Wind Rain, Orage, rafales et averses, Onweer Wind Regen, Gewitter Windböen Regen |
 | 13         | Thunderstorm & strong gusts, Orage et rafales, Onweer en wind, Gewitter und Windböen     |
 | 14         | Thunderstorm & large rainfall, Orage et averses, Onweer en regen, Gewitter und Regen     |
